@@ -1,0 +1,21 @@
+﻿# Entornos virtuales
+.venv/
+venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Variables de entorno y secretos
+.env
+.env.*
+
+# Datos descargados
+data/raw/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
