@@ -1,20 +1,20 @@
-﻿# Commerce360
+# Commerce360
 
-Plataforma de Inteligencia Comercial y Analítica Predictiva para Comercio Electrónico.
+Commercial Intelligence and Predictive Analytics Platform for E-Commerce.
 
-## Problema
+## Problem
 
-Las empresas de comercio electrónico necesitan analizar sus ventas, comprender el comportamiento de sus clientes e identificar problemas logísticos.
+E-commerce companies need to analyze their sales, understand customer behavior, and identify logistics issues.
 
-## Objetivo
+## Objective
 
-Desarrollar una solución de análisis de datos y Machine Learning que permita evaluar el rendimiento comercial y predecir retrasos en entregas.
+Develop a data analytics and Machine Learning solution to evaluate commercial performance and predict delivery delays.
 
 ## Dataset
 
 Brazilian E-Commerce Public Dataset by Olist.
 
-## Tecnologías previstas
+## Planned Technologies
 
 - Python
 - Pandas
@@ -25,6 +25,6 @@ Brazilian E-Commerce Public Dataset by Olist.
 - Docker
 - Azure
 
-## Estado
+## Status
 
-Proyecto en fase de inicialización.
+Project in initialization phase.
