@@ -72,9 +72,9 @@ commerce360/
 ├── data/
 │   └── raw/                       # Original datasets (not tracked)
 ├── notebooks/
-│   ├── 01_exploracion.ipynb       # Initial exploratory data analysis
-│   ├── 02_analisis_logistico.ipynb # Timestamp and data quality analysis
-│   └── 03_tiempos_entrega.ipynb   # Delivery performance analysis
+│   ├── 01_exploration.ipynb       # Initial exploratory data analysis
+│   ├── 02_logistics-analysis.ipynb # Timestamp and data quality analysis
+│   └── 03_delivery-time-analysis.ipynb   # Delivery performance analysis
 ├── .gitignore
 ├── README.md
 └── requirements.txt
