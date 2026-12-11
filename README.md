@@ -1,214 +1,213 @@
 # Commerce360
 
-**Commercial Intelligence and Predictive Analytics Platform for E-Commerce**
+**Commercial Intelligence and Predictive Analytics for E-Commerce**
 
-Commerce360 is a data analytics project focused on transforming historical e-commerce data into actionable business insights through exploratory data analysis, logistics performance evaluation, business intelligence, and predictive modeling.
+Commerce360 is an incremental data analytics portfolio project that transforms historical Brazilian e-commerce data into reproducible analyses and business insights. The current work covers exploratory data analysis, logistics performance, relational data integrity, commercial trends, product categories, customer geography, and payment methods.
 
-The project follows an incremental development approach, progressively incorporating data analytics, data engineering, Machine Learning, and cloud technologies.
+Future stages will introduce SQL, business intelligence dashboards, predictive modeling, and deployment. These capabilities are **planned, not yet implemented**.
 
 ## 1. Problem Statement
 
-E-commerce companies generate large volumes of information related to customers, orders, products, payments, and deliveries.
+E-commerce platforms generate data about orders, customers, products, payments, and deliveries. Making reliable business decisions from these data requires understanding their quality, relationships, analytical granularity, and limitations.
 
-However, extracting valuable insights from this information requires reliable data processing, analytical methodologies, and appropriate visualization tools.
+Commerce360 addresses three related challenges:
 
-Commerce360 addresses three main analytical challenges:
-
-- **Commercial Performance:** Understanding sales patterns and customer behavior.
-- **Logistics Performance:** Evaluating delivery times, identifying inconsistencies, and measuring delivery deadline compliance.
-- **Predictive Analytics:** Developing models to estimate the risk of delivery delays.
+- **Data reliability:** Identify missing values, chronological anomalies, invalid keys, and potentially misleading joins.
+- **Commercial and logistics performance:** Measure delivery outcomes, order activity, category contribution, geographic distribution, and recorded payments.
+- **Predictive analytics (planned):** Develop and evaluate models that estimate the risk of late delivery.
 
 ## 2. Project Objectives
 
-The main objective is to develop an end-to-end data analytics solution that supports business decision-making using historical e-commerce data.
-
-Specific objectives include:
-
-1. Explore, clean, and validate historical datasets.
-2. Analyze commercial and logistics performance.
-3. Develop relevant business performance indicators.
-4. Create interactive Business Intelligence dashboards.
-5. Build and evaluate Machine Learning models for delivery delay prediction.
-6. Implement reproducible data processing workflows.
-7. Deploy predictive services using containerization and cloud technologies.
+1. Explore and validate historical e-commerce data without altering the raw sources.
+2. Build reproducible datasets and avoid row multiplication when combining one-to-many relationships.
+3. Analyze delivery times, deadlines, order volumes, item values, product categories, customer locations, and payments.
+4. Communicate findings with clearly defined metrics, visualizations, and limitations.
+5. Extend the project with PostgreSQL, Power BI, machine learning, APIs, and cloud deployment in subsequent stages.
 
 ## 3. Dataset
 
-**Brazilian E-Commerce Public Dataset by Olist**
-
+**Brazilian E-Commerce Public Dataset by Olist**  
 Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 
-The dataset contains approximately 100,000 historical orders from a Brazilian e-commerce platform, covering the period from 2016 to 2018.
+The public dataset contains approximately 100,000 orders recorded between 2016 and 2018 and includes related tables for customers, order items, products, payments, sellers, reviews, and delivery information.
 
-It includes information about orders, customers, products, sellers, payments, reviews, and deliveries.
+The analyses developed so far primarily use these five CSV files:
 
-The original dataset is preserved without modifications and is not included in this repository.
+- `olist_orders_dataset.csv`
+- `olist_customers_dataset.csv`
+- `olist_order_items_dataset.csv`
+- `olist_products_dataset.csv`
+- `olist_order_payments_dataset.csv`
 
-## 4. Technologies
+Raw CSV files are kept in `data/raw/`, are excluded from version control, and are not redistributed with this repository.
 
-### Currently Used
+## 4. Technology Stack
 
-- **Python 3.13:** Data processing and analysis.
-- **Pandas:** Data manipulation, transformation, and validation.
-- **NumPy:** Numerical operations.
-- **Matplotlib:** Data visualization.
-- **JupyterLab:** Interactive analytical notebooks.
-- **Git & GitHub:** Version control and project management.
+**Currently used:** Python 3.13, Pandas, NumPy, Matplotlib, JupyterLab, Git, and GitHub.
 
-### Planned Technologies
+**Planned:** PostgreSQL, Power BI, Scikit-learn, FastAPI, Docker, Microsoft Azure, and GitHub Actions.
 
-- **PostgreSQL:** Relational database management and SQL analysis.
-- **Power BI:** Interactive dashboards and business intelligence.
-- **Scikit-learn:** Machine Learning and predictive modeling.
-- **FastAPI:** Predictive model API development.
-- **Docker:** Application containerization.
-- **Microsoft Azure:** Cloud deployment and infrastructure.
-- **GitHub Actions:** Continuous integration and deployment.
-
-## 5. Project Structure
+## 5. Project Structure and Notebooks
 
 ```text
 commerce360/
 ├── data/
-│   └── raw/                       # Original datasets (not tracked)
-├── notebooks/
-│   ├── 01_exploration.ipynb       # Initial exploratory data analysis
-│   ├── 02_logistics-analysis.ipynb # Timestamp and data quality analysis
-│   └── 03_delivery-time-analysis.ipynb   # Delivery performance analysis
+│   └── raw/                  # Original Olist CSV files (Git-ignored)
+├── notebooks/                # Numbered analyses, 01 through 08
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
-## 6. Current Progress
+The notebooks are organized by analytical purpose and should be executable independently, with source data loaded from `../data/raw/`:
+
+| Notebook | Analysis | Focus |
+|---|---|---|
+| 01 | Initial Exploration | Dataset structure, missing values, order statuses, and initial quality checks |
+| 02 | Logistics Analysis | Timestamp conversion, chronological consistency, and anomalies |
+| 03 | Delivery Time Analysis | Delivery duration, distribution, and deadline compliance |
+| 04 | Relational Integrity Verification | Primary/foreign keys, cardinality, joins, and missing relationships |
+| 05 | Monthly Commercial Trends | Order-level integration, commercial KPIs, and monthly trends |
+| 06 | Product Category Analysis | Item volume, monetary contribution, category rankings, and missing labels |
+| 07 | Geographic Analysis | Delivered orders and item values by customer state and city |
+| 08 | Payment Methods Analysis | Payment methods, installments, multiple records, and reconciliation |
+
+The numbering denotes a recommended learning sequence, not a runtime dependency between notebooks.
+
+## 6. Progress and Key Findings
 
 ### Issue #1 — Initial Data Exploration
 
-**Completed and merged.**
+**Status: Completed and merged.**
 
-The initial exploratory analysis covered:
-
-- Dataset structure and dimensions.
-- Column identification and data types.
-- Missing values and duplicate records.
-- Order status distribution.
-- Initial data quality assessment.
-
-**Key finding:** The orders dataset contains 99,441 records, with no missing or duplicate `order_id` values.
+- Examined **99,441 orders**.
+- Confirmed that `order_id` has no missing or duplicate values.
+- Investigated missing timestamps, order statuses, and potential status–timestamp exceptions.
 
 ### Issue #2 — Temporal Analysis and Logistics Performance
 
-**Analysis developed; integration pending.**
+**Status: Completed and merged.**
 
-The analysis covers:
-
-- Timestamp conversion and validation.
-- Chronological inconsistency detection.
-- Delivery time calculations.
-- Delivery deadline classification.
-- Statistical analysis and data visualization.
-
-#### Preliminary Results
-
-The delivery performance analysis included **96,470 valid delivered orders**.
+The delivery-time analysis used **96,470 delivered orders with a valid delivery timestamp**.
 
 | Metric | Result |
 |---|---:|
-| Average delivery time | 12.56 days |
+| Mean delivery time | 12.56 days |
 | Median delivery time | 10.22 days |
 | 90th percentile | 23.10 days |
-| 95th percentile | 29.07 days |
+| 95th percentile | 29.27 days |
 | 99th percentile | 46.05 days |
 | Early deliveries | 91.89% |
 | On-time deliveries | 1.34% |
 | Late deliveries | 6.77% |
 | Delivery deadline compliance | 93.23% |
 
-The analysis identified a right-skewed distribution of delivery times.
+Delivery times were right-skewed. **306 deliveries** took more than 60 days; **302** of these were classified as late. Deadline classification compares calendar dates, not exact hours.
 
-Additionally, 306 orders (0.32% of analyzed deliveries) required more than 60 days for delivery, of which 302 were classified as late.
+### Issue #3 — Commercial Analytics and Relational Data Exploration
 
-These results are based on historical delivered orders with valid timestamps and do not represent the performance of all orders or current operations.
+**Status: Analyses developed; clean execution, final documentation review, and Pull Request pending.**
 
-## 7. Getting Started
+#### Relational integrity
+
+- Validated candidate primary keys and four evaluated foreign-key relationships across five tables, with no missing or orphan keys in those checks.
+- Verified one-to-one and one-to-many cardinalities and tested joins without unintended row multiplication.
+- Identified **775 orders without item records** and **one delivered order without payment records**.
+
+#### Commercial activity and monthly trends
+
+- Built an order-level commercial dataset preserving **99,441 unique orders**.
+- Identified **96,478 delivered orders (97.02%)**.
+- Delivered-order item value: **BRL 13,221,498.11**, excluding freight.
+- Associated freight value: **BRL 2,198,275.64**.
+- Average item value per delivered order: **BRL 137.04**.
+- Recorded payments associated with delivered orders: **BRL 15,422,461.77**; these are not independently verified revenue.
+- **November 2017** had the highest purchase-month delivered-order volume (**7,289**) and item value (**BRL 987,765.37**) within the analyzed cohort.
+
+#### Product categories
+
+- Analyzed **110,197 item records** associated with delivered orders.
+- `cama_mesa_banho` led by item volume (**10,953** items).
+- `beleza_saude` led by recorded item value (**BRL 1,233,131.72**).
+- The top ten categories by item value accounted for **62.43%** of delivered-order item value.
+- **1,537 items (1.39%)** lacked category labels, representing **BRL 170,726.63 (1.29%)** of item value; these records were retained as `unknown`.
+
+#### Customer geography
+
+- Analyzed **27 Brazilian federative units** and **4,272 distinct state–city combinations** in delivered orders.
+- São Paulo state (SP) accounted for **40,501 delivered orders (41.98%)**.
+- São Paulo city (SP) accounted for **15,045 delivered orders (15.59%)**.
+- Regional order counts and average item values differ; these figures do not represent per-capita demand or unique-person counts.
+
+#### Payment methods and reconciliation
+
+- Examined **103,886 payment records** for **99,440 orders**, totaling **BRL 16,008,872.12** across all order statuses.
+- Credit cards accounted for **73.92% of payment records** and **78.34% of recorded payment value**.
+- **2,961 orders** had multiple payment records: **2,246** used two distinct methods and **715** repeated a single method.
+- Among **96,477 delivered orders with payment records**, **95,908** matched item-plus-freight values exactly at cent precision, **270** differed by one cent, and **299** differed by more than one cent.
+- **99.69%** of these comparable orders matched within one cent. Their net payment-minus-item-and-freight difference was **BRL 2,831.48**.
+
+**Interpretation:** `payment_value`, item `price`, and `freight_value` describe different measures. Recorded payments do not, by themselves, confirm settlement, refunds, profitability, or accounting revenue. Some orders use multiple payment records or methods, so payment rows must not be counted as unique orders.
+
+## 7. Getting Started (Windows PowerShell)
 
 ### Prerequisites
 
-- Python 3.13
+- Python 3.13 and `pip`
 - Git
-- A compatible Python package manager (`pip`)
+- JupyterLab (installed through the project dependencies)
 
-### Clone the Repository
+### Clone and set up
 
 ```powershell
 git clone <repository-url>
 cd commerce360
-```
-
-Replace `<repository-url>` with the HTTPS URL of this repository.
-
-### Create a Virtual Environment
-
-```powershell
 python -m venv .venv
-```
-
-### Activate the Environment (Windows PowerShell)
-
-```powershell
 .\.venv\Scripts\Activate.ps1
-```
-
-### Install Dependencies
-
-```powershell
 python -m pip install -r requirements.txt
 ```
 
-### Download the Dataset
+Replace `<repository-url>` with this repository's HTTPS URL.
 
-1. Download the dataset from the Olist Kaggle page.
-2. Extract the CSV files.
-3. Create the `data/raw/` directory if it does not exist.
-4. Place the original CSV files inside `data/raw/`.
+### Prepare the data
 
-### Launch JupyterLab
+1. Download the Olist dataset from the Kaggle source linked above.
+2. Extract the relevant original CSV files into `data/raw/`.
+3. Keep the original filenames unchanged; the notebooks resolve them relative to their `notebooks/` directory.
 
-From the project root:
+### Run notebooks
+
+From the project root, with the virtual environment active:
 
 ```powershell
 jupyter lab
 ```
 
-Open the notebooks in the `notebooks/` directory and execute their cells in order.
+Open a notebook from `notebooks/`, restart its kernel, and run all cells. The notebooks are designed to be independent; executing an earlier notebook is not required to define variables for a later one.
 
 ## 8. Development Roadmap
 
-- [x] Initial environment setup and exploratory data analysis.
-- [ ] Temporal analysis and logistics performance — pending final integration.
-- [ ] Commercial analytics and relational data exploration.
+- [x] Development environment and initial exploratory analysis — Issue #1.
+- [x] Temporal quality and delivery performance — Issue #2.
+- [x] Relational verification and commercial analysis notebooks — Issue #3 (analysis developed).
+- [ ] Final notebook execution, README verification, PR, and merge — Issue #3.
 - [ ] PostgreSQL integration and SQL analysis.
-- [ ] Power BI dashboard development.
-- [ ] Delivery delay prediction using Machine Learning.
-- [ ] Data processing automation and model deployment.
-- [ ] Docker containerization and Azure cloud deployment.
+- [ ] Interactive Power BI dashboards.
+- [ ] Machine learning for delivery-delay prediction.
+- [ ] Reproducible pipelines and predictive APIs.
+- [ ] Docker, cloud deployment, and CI/CD.
 
-## 9. Data and Project Limitations
+## 9. Methodological and Data Limitations
 
-This project uses historical public data for educational and portfolio development purposes.
-
-The analysis does not represent a commercial engagement with Olist.
-
-The original datasets are maintained locally, and their redistribution is subject to the dataset's applicable terms.
-
-Predictive capabilities, business intelligence dashboards, and cloud deployment will be implemented in future development stages.
+- The project uses historical public data for education and portfolio development; it is not a commercial engagement with Olist.
+- Analytical populations are defined explicitly. For example, delivered-order item values exclude canceled or unavailable orders, while some payment-method analyses include all order statuses.
+- A delivered status is a useful operational proxy, not proof of settled payment or recognized revenue.
+- Order-item price excludes freight; payment totals and item-plus-freight totals are assessed separately.
+- `customer_id` identifies an order-associated customer record; it must not automatically be interpreted as a unique individual.
+- Data quality anomalies and missing relationships are documented rather than silently repaired or removed.
+- Recorded geographic activity cannot establish market share, causality, regional purchasing power, or per-capita demand.
+- SQL pipelines, dashboards, predictive models, and deployment are future work, not completed features.
 
 ---
 
 **Commerce360 — From Raw Data to Business Intelligence and Predictive Analytics.**
-- Docker
-- Azure
-
-## Status
-
-Project in initialization phase.
