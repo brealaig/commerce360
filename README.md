@@ -211,3 +211,68 @@ Open a notebook from `notebooks/`, restart its kernel, and run all cells. The no
 ---
 
 **Commerce360 — From Raw Data to Business Intelligence and Predictive Analytics.**
+
+<!-- commerce360-postgresql -->
+
+## PostgreSQL Integration
+
+Commerce360 includes a PostgreSQL relational database
+implementation of the original Olist e-commerce dataset.
+
+The SQL analyses reproduce selected business metrics
+previously explored using Python and Pandas.
+
+### Database Structure
+
+The implementation contains five related tables:
+
+- `customers`
+- `products`
+- `orders`
+- `order_items`
+- `payments`
+
+The database uses primary keys, foreign keys, PostgreSQL
+`NUMERIC` monetary columns, and the original Olist identifiers.
+
+### Reproducible Setup
+
+See the [PostgreSQL setup guide](docs/postgresql_setup.md)
+for the complete database creation, CSV import, and
+validation instructions.
+
+The main scripts are:
+
+| File | Purpose |
+| --- | --- |
+| [01_schema.sql](sql/01_schema.sql) | Define relational tables and constraints |
+| [import_data.psql](sql/import_data.psql) | Import the original CSV files |
+| [02_data_validation.sql](sql/02_data_validation.sql) | Validate data integrity and reference metrics |
+| [03_commercial_analysis.sql](sql/03_commercial_analysis.sql) | Analyze overall commercial performance |
+| [04_monthly_trends.sql](sql/04_monthly_trends.sql) | Analyze monthly commercial trends |
+| [05_product_categories.sql](sql/05_product_categories.sql) | Analyze product categories |
+| [06_geographic_analysis.sql](sql/06_geographic_analysis.sql) | Analyze customer geography |
+| [07_payment_analysis.sql](sql/07_payment_analysis.sql) | Analyze payments and reconciliation |
+
+### Data Validation
+
+The PostgreSQL import was validated against the Pandas
+reference analysis.
+
+| Dataset | Imported Rows |
+| --- | ---: |
+| Customers | 99,441 |
+| Products | 32,951 |
+| Orders | 99,441 |
+| Order items | 112,650 |
+| Payments | 103,886 |
+| **Total** | **548,369** |
+
+The checks also confirmed primary-key uniqueness,
+referential integrity, and selected commercial indicators.
+
+Recorded payment amounts are not treated as verified
+accounting revenue.
+
+The original CSV files must be obtained separately from
+the [Olist public dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).

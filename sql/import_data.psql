@@ -1,0 +1,101 @@
+-- Commerce360 - Issue #7
+-- Reproducible Olist CSV Import
+--
+-- Run from the repository root against empty tables.
+-- Requires sql/01_schema.sql to be executed first.
+
+\set ON_ERROR_STOP on
+
+BEGIN;
+
+-- 1. Verify that the correct database is selected
+--    and that all target tables are empty.
+
+DO $preflight$
+DECLARE
+    target_table TEXT;
+    existing_rows BIGINT;
+BEGIN
+    IF current_database() <> 'commerce360' THEN
+        RAISE EXCEPTION 'Unexpected database';
+    END IF;
+
+    FOREACH target_table IN ARRAY ARRAY[
+        'customers',
+        'products',
+        'orders',
+        'order_items',
+        'payments'
+    ]
+    LOOP
+        EXECUTE format(
+            'SELECT COUNT(*) FROM public.%I',
+            target_table
+        ) INTO existing_rows;
+
+        IF existing_rows <> 0 THEN
+            RAISE EXCEPTION
+                'Table % already contains % rows',
+                target_table, existing_rows;
+        END IF;
+    END LOOP;
+END;
+$preflight$;
+
+-- 2. Import the original Olist CSV files.
+-- Parent tables must be imported before child tables.
+
+\copy public.customers FROM 'data/raw/olist_customers_dataset.csv' WITH (FORMAT csv, HEADER true)
+\copy public.products FROM 'data/raw/olist_products_dataset.csv' WITH (FORMAT csv, HEADER true)
+\copy public.orders FROM 'data/raw/olist_orders_dataset.csv' WITH (FORMAT csv, HEADER true)
+\copy public.order_items FROM 'data/raw/olist_order_items_dataset.csv' WITH (FORMAT csv, HEADER true)
+\copy public.payments FROM 'data/raw/olist_order_payments_dataset.csv' WITH (FORMAT csv, HEADER true)
+
+-- 3. Validate the imported dataset before committing.
+
+DO $validation$
+BEGIN
+    IF (SELECT COUNT(*) FROM public.customers) <> 99441
+       OR (SELECT COUNT(*) FROM public.products) <> 32951
+       OR (SELECT COUNT(*) FROM public.orders) <> 99441
+       OR (SELECT COUNT(*) FROM public.order_items) <> 112650
+       OR (SELECT COUNT(*) FROM public.payments) <> 103886
+    THEN
+        RAISE EXCEPTION 'Imported row counts do not match';
+    END IF;
+
+    IF (
+        SELECT COUNT(*)
+        FROM public.orders
+        WHERE order_status = 'delivered'
+    ) <> 96478
+    THEN
+        RAISE EXCEPTION 'Delivered order count mismatch';
+    END IF;
+
+    IF (
+        SELECT SUM(payment_value)
+        FROM public.payments
+    ) <> 16008872.12
+    THEN
+        RAISE EXCEPTION 'Payment total mismatch';
+    END IF;
+
+    RAISE NOTICE 'All import validations passed';
+END;
+$validation$;
+
+COMMIT;
+
+-- 4. Display imported row counts.
+
+SELECT 'customers' AS dataset, COUNT(*) AS row_count
+FROM public.customers
+UNION ALL
+SELECT 'products', COUNT(*) FROM public.products
+UNION ALL
+SELECT 'orders', COUNT(*) FROM public.orders
+UNION ALL
+SELECT 'order_items', COUNT(*) FROM public.order_items
+UNION ALL
+SELECT 'payments', COUNT(*) FROM public.payments;
