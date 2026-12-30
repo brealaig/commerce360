@@ -1,278 +1,550 @@
+
 # Commerce360
 
-**Commercial Intelligence and Predictive Analytics for E-Commerce**
+**Commercial Intelligence and Predictive Analytics Platform for E-Commerce**
 
-Commerce360 is an incremental data analytics portfolio project that transforms historical Brazilian e-commerce data into reproducible analyses and business insights. The current work covers exploratory data analysis, logistics performance, relational data integrity, commercial trends, product categories, customer geography, and payment methods.
+Commerce360 is an end-to-end data analytics portfolio project focused on transforming historical e-commerce data into reliable business insights through exploratory data analysis, relational databases, SQL analytics, and interactive Business Intelligence dashboards.
 
-Future stages will introduce SQL, business intelligence dashboards, predictive modeling, and deployment. These capabilities are **planned, not yet implemented**.
+The project is developed incrementally, with Machine Learning, API development, and cloud deployment planned for subsequent stages.
 
-## 1. Problem Statement
+## 1. Project Overview
 
-E-commerce platforms generate data about orders, customers, products, payments, and deliveries. Making reliable business decisions from these data requires understanding their quality, relationships, analytical granularity, and limitations.
+E-commerce platforms generate large volumes of data related to orders, customers, products, payments, and deliveries.
 
-Commerce360 addresses three related challenges:
+Analyzing these data requires consistent preparation, reliable relationships, reproducible calculations, and interpretable business indicators.
 
-- **Data reliability:** Identify missing values, chronological anomalies, invalid keys, and potentially misleading joins.
-- **Commercial and logistics performance:** Measure delivery outcomes, order activity, category contribution, geographic distribution, and recorded payments.
-- **Predictive analytics (planned):** Develop and evaluate models that estimate the risk of late delivery.
+Commerce360 addresses three main challenges:
+
+- **Commercial Intelligence:** Understanding purchasing trends, merchandise value, product performance, and geographic distribution.
+- **Logistics Analytics:** Measuring delivery times, evaluating punctuality, and identifying potential operational issues.
+- **Predictive Analytics:** Developing and evaluating models to estimate delivery delay risk.
+
+The current implementation includes Python-based exploratory analysis, PostgreSQL integration, SQL analytics, and a five-page Power BI dashboard.
 
 ## 2. Project Objectives
 
-1. Explore and validate historical e-commerce data without altering the raw sources.
-2. Build reproducible datasets and avoid row multiplication when combining one-to-many relationships.
-3. Analyze delivery times, deadlines, order volumes, item values, product categories, customer locations, and payments.
-4. Communicate findings with clearly defined metrics, visualizations, and limitations.
-5. Extend the project with PostgreSQL, Power BI, machine learning, APIs, and cloud deployment in subsequent stages.
+- Explore and validate historical e-commerce datasets.
+- Identify missing values, duplicates, anomalies, and integrity issues.
+- Create a relational database using PostgreSQL.
+- Develop reproducible SQL queries for business analysis.
+- Design and validate commercial and logistics KPIs.
+- Build interactive Power BI dashboards.
+- Reconcile analytical results across Python, SQL, and DAX.
+- Develop delivery delay prediction models in a future stage.
+- Prepare predictive services for eventual API integration and deployment.
 
 ## 3. Dataset
 
-**Brazilian E-Commerce Public Dataset by Olist**  
+**Brazilian E-Commerce Public Dataset by Olist**
+
 Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 
-The public dataset contains approximately 100,000 orders recorded between 2016 and 2018 and includes related tables for customers, order items, products, payments, sellers, reviews, and delivery information.
+The dataset contains approximately 100,000 historical orders from a Brazilian e-commerce marketplace, covering 2016–2018.
 
-The analyses developed so far primarily use these five CSV files:
+The source includes order, customer, product, seller, payment, review, and delivery information.
 
-- `olist_orders_dataset.csv`
-- `olist_customers_dataset.csv`
-- `olist_order_items_dataset.csv`
-- `olist_products_dataset.csv`
-- `olist_order_payments_dataset.csv`
+### Relational Data
 
-Raw CSV files are kept in `data/raw/`, are excluded from version control, and are not redistributed with this repository.
+The current PostgreSQL implementation integrates five source tables:
+
+| Table | Records |
+|---|---:|
+| customers | 99,441 |
+| orders | 99,441 |
+| order_items | 112,650 |
+| products | 32,951 |
+| payments | 103,886 |
+| **Total** | **548,369** |
+
+### Data Integrity
+
+The relational model was validated to verify:
+
+- Primary key consistency.
+- Foreign key relationships.
+- Referential integrity.
+- Duplicate and missing identifier checks.
+- Correct order, item, and payment granularity.
+- Safe aggregations across one-to-many relationships.
+
+The original source files are not redistributed through this repository.
 
 ## 4. Technology Stack
 
-**Currently used:** Python 3.13, Pandas, NumPy, Matplotlib, JupyterLab, Git, and GitHub.
+### Implemented
 
-**Planned:** PostgreSQL, Power BI, Scikit-learn, FastAPI, Docker, Microsoft Azure, and GitHub Actions.
+| Area | Technologies |
+|---|---|
+| Programming | Python |
+| Data Analysis | Pandas, NumPy |
+| Visualization | Matplotlib |
+| Interactive Analysis | JupyterLab |
+| Relational Database | PostgreSQL |
+| SQL Analytics | SQL, JOIN, CTE, aggregations, window functions |
+| Business Intelligence | Power BI Desktop |
+| Data Modeling | Power Query, DAX, relational relationships |
+| Version Control | Git, GitHub |
 
-## 5. Project Structure and Notebooks
+### Planned
+
+| Area | Technologies |
+|---|---|
+| Machine Learning | Scikit-learn |
+| Predictive API | FastAPI |
+| Containerization | Docker |
+| Cloud Deployment | Microsoft Azure |
+| Automation | GitHub Actions |
+
+Planned technologies are not presented as completed implementations.
+
+## 5. Analytical Architecture
+
+Commerce360 follows an incremental analytical workflow:
+
+```text
+Olist CSV Dataset
+       |
+       v
+Python / Pandas
+Exploration, Cleaning, Validation
+       |
+       v
+PostgreSQL
+Relational Modeling and SQL Analysis
+       |
+       v
+Power BI
+Data Model, DAX, Interactive Dashboards
+       |
+       v
+Business Insights and KPI Validation
+
+       |
+       v
+Future: Machine Learning
+Delivery Delay Prediction
+       |
+       v
+Future: FastAPI and Cloud Deployment
+```
+
+The analytical workflow emphasizes reproducibility, data quality, and consistency between tools.
+
+## 6. Project Structure
+
+The main repository areas are organized as follows:
 
 ```text
 commerce360/
-├── data/
-│   └── raw/                  # Original Olist CSV files (Git-ignored)
-├── notebooks/                # Numbered analyses, 01 through 08
-├── .gitignore
-├── README.md
-└── requirements.txt
+|
+|-- data/
+|   `-- raw/                  # Original dataset files (not tracked)
+|
+|-- notebooks/                # Python exploratory and analytical notebooks
+|
+|-- sql/                      # PostgreSQL setup and analytical SQL scripts
+|
+|-- powerbi/                  # Power BI report or project files
+|
+|-- docs/
+|   |-- powerbi_setup.md      # Power BI setup and analytical documentation
+|   `-- screenshots/
+|       |-- 01_executive-overview.png
+|       |-- 02_products-categories.png
+|       |-- 03_logistics-delivery.png
+|       |-- 04_payments-reconciliation.png
+|       `-- 05_geographic-analysis.png
+|
+|-- .gitignore
+|-- README.md
+`-- requirements.txt
 ```
 
-The notebooks are organized by analytical purpose and should be executable independently, with source data loaded from `../data/raw/`:
+Additional scripts and notebooks are maintained in their corresponding project directories.
 
-| Notebook | Analysis | Focus |
-|---|---|---|
-| 01 | Initial Exploration | Dataset structure, missing values, order statuses, and initial quality checks |
-| 02 | Logistics Analysis | Timestamp conversion, chronological consistency, and anomalies |
-| 03 | Delivery Time Analysis | Delivery duration, distribution, and deadline compliance |
-| 04 | Relational Integrity Verification | Primary/foreign keys, cardinality, joins, and missing relationships |
-| 05 | Monthly Commercial Trends | Order-level integration, commercial KPIs, and monthly trends |
-| 06 | Product Category Analysis | Item volume, monetary contribution, category rankings, and missing labels |
-| 07 | Geographic Analysis | Delivered orders and item values by customer state and city |
-| 08 | Payment Methods Analysis | Payment methods, installments, multiple records, and reconciliation |
+## 7. Exploratory Data Analysis
 
-The numbering denotes a recommended learning sequence, not a runtime dependency between notebooks.
+The initial analytical stage focused on understanding the data and validating its structure.
 
-## 6. Progress and Key Findings
+### Main Activities
 
-### Issue #1 — Initial Data Exploration
+- Dataset inspection and profiling.
+- Data type validation.
+- Missing value analysis.
+- Duplicate detection.
+- Order status distribution analysis.
+- Timestamp processing.
+- Delivery duration calculations.
+- Delivery deadline compliance evaluation.
+- Exploratory statistical summaries and visualizations.
 
-**Status: Completed and merged.**
+### Logistics Findings
 
-- Examined **99,441 orders**.
-- Confirmed that `order_id` has no missing or duplicate values.
-- Investigated missing timestamps, order statuses, and potential status–timestamp exceptions.
-
-### Issue #2 — Temporal Analysis and Logistics Performance
-
-**Status: Completed and merged.**
-
-The delivery-time analysis used **96,470 delivered orders with a valid delivery timestamp**.
+The delivery performance analysis identified 96,470 delivered orders with comparable delivery dates.
 
 | Metric | Result |
 |---|---:|
-| Mean delivery time | 12.56 days |
+| Average delivery time | 12.56 days |
 | Median delivery time | 10.22 days |
 | 90th percentile | 23.10 days |
-| 95th percentile | 29.27 days |
+| 95th percentile | 29.07 days |
 | 99th percentile | 46.05 days |
 | Early deliveries | 91.89% |
-| On-time deliveries | 1.34% |
+| On-time deliveries on the estimated date | 1.34% |
 | Late deliveries | 6.77% |
 | Delivery deadline compliance | 93.23% |
 
-Delivery times were right-skewed. **306 deliveries** took more than 60 days; **302** of these were classified as late. Deadline classification compares calendar dates, not exact hours.
+Delivery deadline compliance includes orders arriving before or on the estimated delivery date.
 
-### Issue #3 — Commercial Analytics and Relational Data Exploration
+The distribution of delivery durations is right-skewed, with a relatively small number of orders experiencing substantially longer delivery times.
 
-**Status: Analyses developed; clean execution, final documentation review, and Pull Request pending.**
+These findings describe historical data and should not be interpreted as current operational performance.
 
-#### Relational integrity
+## 8. PostgreSQL and SQL Analytics
 
-- Validated candidate primary keys and four evaluated foreign-key relationships across five tables, with no missing or orphan keys in those checks.
-- Verified one-to-one and one-to-many cardinalities and tested joins without unintended row multiplication.
-- Identified **775 orders without item records** and **one delivered order without payment records**.
+The second major development stage integrated the selected Olist datasets into PostgreSQL.
 
-#### Commercial activity and monthly trends
+### Implemented Components
 
-- Built an order-level commercial dataset preserving **99,441 unique orders**.
-- Identified **96,478 delivered orders (97.02%)**.
-- Delivered-order item value: **BRL 13,221,498.11**, excluding freight.
-- Associated freight value: **BRL 2,198,275.64**.
-- Average item value per delivered order: **BRL 137.04**.
-- Recorded payments associated with delivered orders: **BRL 15,422,461.77**; these are not independently verified revenue.
-- **November 2017** had the highest purchase-month delivered-order volume (**7,289**) and item value (**BRL 987,765.37**) within the analyzed cohort.
+- Relational database setup.
+- Source data import procedures.
+- Primary and foreign key validation.
+- Referential integrity checks.
+- SQL queries for commercial and logistics indicators.
+- Payment and merchandise value reconciliation.
+- Analytical comparisons against Python results.
 
-#### Product categories
+### Data Model
 
-- Analyzed **110,197 item records** associated with delivered orders.
-- `cama_mesa_banho` led by item volume (**10,953** items).
-- `beleza_saude` led by recorded item value (**BRL 1,233,131.72**).
-- The top ten categories by item value accounted for **62.43%** of delivered-order item value.
-- **1,537 items (1.39%)** lacked category labels, representing **BRL 170,726.63 (1.29%)** of item value; these records were retained as `unknown`.
+The core relationships are:
 
-#### Customer geography
+```text
+customers (1) ---- (1) orders
+                         |
+                         +---- (N) order_items
+                         |             |
+                         |             +---- (1) products
+                         |
+                         +---- (N) payments
+```
 
-- Analyzed **27 Brazilian federative units** and **4,272 distinct state–city combinations** in delivered orders.
-- São Paulo state (SP) accounted for **40,501 delivered orders (41.98%)**.
-- São Paulo city (SP) accounted for **15,045 delivered orders (15.59%)**.
-- Regional order counts and average item values differ; these figures do not represent per-capita demand or unique-person counts.
+The database design preserves the distinction between orders, order items, and payment records.
 
-#### Payment methods and reconciliation
+For calculations involving both items and payments, values are aggregated at the order level to prevent row multiplication caused by direct joins between detail tables.
 
-- Examined **103,886 payment records** for **99,440 orders**, totaling **BRL 16,008,872.12** across all order statuses.
-- Credit cards accounted for **73.92% of payment records** and **78.34% of recorded payment value**.
-- **2,961 orders** had multiple payment records: **2,246** used two distinct methods and **715** repeated a single method.
-- Among **96,477 delivered orders with payment records**, **95,908** matched item-plus-freight values exactly at cent precision, **270** differed by one cent, and **299** differed by more than one cent.
-- **99.69%** of these comparable orders matched within one cent. Their net payment-minus-item-and-freight difference was **BRL 2,831.48**.
+## 9. Power BI — Business Intelligence Dashboard
 
-**Interpretation:** `payment_value`, item `price`, and `freight_value` describe different measures. Recorded payments do not, by themselves, confirm settlement, refunds, profitability, or accounting revenue. Some orders use multiple payment records or methods, so payment rows must not be counted as unique orders.
+Commerce360 includes a five-page interactive Power BI report developed from the PostgreSQL relational database.
 
-## 7. Getting Started (Windows PowerShell)
+The dashboard provides business indicators across commercial activity, product performance, logistics, payment consistency, and geographic distribution.
 
-### Prerequisites
+### 9.1 Executive Overview
 
-- Python 3.13 and `pip`
+![Executive Overview](docs/screenshots/01_executive_overview.png)
+
+**Purpose:** Provide an executive summary of commercial performance.
+
+Main indicators and visualizations:
+
+- Total orders.
+- Delivered orders.
+- Delivered merchandise value.
+- Delivered freight value.
+- Average delivered order value.
+- Monthly delivered order trends.
+- Geographic filtering by customer state.
+
+### 9.2 Products & Categories
+
+![Products and Categories](docs/screenshots/02_products_categories.png)
+
+**Purpose:** Compare product category performance by value and volume.
+
+Main indicators and visualizations:
+
+- Delivered merchandise value.
+- Delivered item count.
+- Top 10 product categories by delivered merchandise value.
+- Top 10 product categories by delivered item volume.
+
+Category rankings distinguish commercial value from item quantity.
+
+### 9.3 Logistics & Delivery
+
+![Logistics and Delivery](docs/screenshots/03_logistics_delivery.png)
+
+**Purpose:** Evaluate delivery performance and identify geographic differences in punctuality.
+
+Main indicators and visualizations:
+
+- Average delivery time.
+- On-time deliveries.
+- Late deliveries.
+- On-time delivery rate.
+- Late delivery rate.
+- Delivery punctuality by customer state.
+- States ranked by late delivery rate.
+- Monthly average delivery time.
+
+Delivery punctuality is calculated using delivered orders with comparable actual and estimated delivery dates.
+
+### 9.4 Payments & Reconciliation
+
+![Payments and Reconciliation](docs/screenshots/04_payments_reconciliation.png)
+
+**Purpose:** Analyze payment behavior and verify monetary consistency between recorded payments and order totals.
+
+Main indicators and visualizations:
+
+- Payment record count.
+- Distinct orders with payments.
+- Recorded payment value.
+- Payment value by payment method.
+- Credit card installment distribution.
+- Orders with multiple payment records.
+- Orders using multiple payment methods.
+- Orders with repeated payment methods.
+- Comparable delivered orders.
+- Exact monetary matches.
+- Small and larger payment discrepancies.
+- Net recorded payment difference.
+- Reconciliation classification control.
+
+Monetary reconciliation is calculated at the order level to avoid duplicated values.
+
+### 9.5 Geographic Analysis
+
+![Geographic Analysis](docs/screenshots/05_geographic_analysis.png)
+
+**Purpose:** Analyze the geographic concentration of delivered orders and merchandise value.
+
+Main indicators and visualizations:
+
+- Delivered orders by customer state.
+- Delivered merchandise value by customer state.
+- Top 10 cities by delivered orders.
+- Geographic coverage across Brazilian states and the Federal District.
+
+City-state combinations are used to distinguish locations sharing the same city name.
+
+Geographic analysis is based on customer locations, not seller or shipping-origin locations.
+
+## 10. Validated Business Indicators
+
+Power BI measures were compared against the existing Python and PostgreSQL analyses.
+
+The following values correspond to the unfiltered historical dataset.
+
+### Commercial Performance
+
+| Indicator | Value |
+|---|---:|
+| Total Orders | 99,441 |
+| Delivered Orders | 96,478 |
+| Delivered Items Value | BRL 13,221,498.11 |
+| Delivered Freight Value | BRL 2,198,275.64 |
+| Average Delivered Order Value | BRL 137.04 |
+| Delivered Items Count | 110,197 |
+
+### Logistics
+
+| Indicator | Value |
+|---|---:|
+| Average Delivery Time | 12.56 days |
+| On-Time Deliveries | 89,936 |
+| Late Deliveries | 6,534 |
+| On-Time Delivery Rate | 93.23% |
+| Late Delivery Rate | 6.77% |
+
+### Payments
+
+| Indicator | Value |
+|---|---:|
+| Payment Records | 103,886 |
+| Orders with Payments | 99,440 |
+| Recorded Payment Value | BRL 16,008,872.12 |
+| Orders with Multiple Payment Records | 2,961 |
+| Orders with Multiple Payment Methods | 2,246 |
+| Orders with Repeated Payment Method | 715 |
+
+### Payment Reconciliation
+
+| Indicator | Value |
+|---|---:|
+| Comparable Delivered Orders | 96,477 |
+| Exact Payment Matches | 95,908 |
+| Differences Within One Cent | 270 |
+| Differences Over One Cent | 299 |
+| Reconciliation Classification Check | 0 |
+| Net Payment Difference | BRL 2,831.48 |
+
+Reconciliation classification:
+
+```text
+Exact matches                   95,908
+Differences within one cent        270
+Differences over one cent          299
+--------------------------------------
+Comparable delivered orders     96,477
+
+Unclassified comparable orders       0
+```
+
+Approximately 99.41% of comparable delivered orders show exact agreement between recorded payment amounts and item-plus-freight totals after cent-level rounding.
+
+This indicates consistency under the implemented reconciliation criteria, not independent confirmation of accounting correctness.
+
+## 11. Getting Started
+
+### 11.1 Requirements
+
 - Git
-- JupyterLab (installed through the project dependencies)
+- Python and pip
+- JupyterLab
+- PostgreSQL
+- Power BI Desktop (Windows)
 
-### Clone and set up
+### 11.2 Clone the Repository
 
 ```powershell
-git clone <repository-url>
+git clone https://github.com/brealaig/commerce360.git
 cd commerce360
+```
+
+### 11.3 Create a Python Virtual Environment
+
+```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+### 11.4 Install Python Dependencies
+
+```powershell
 python -m pip install -r requirements.txt
 ```
 
-Replace `<repository-url>` with this repository's HTTPS URL.
+### 11.5 Obtain the Dataset
 
-### Prepare the data
+1. Download the Olist dataset from Kaggle.
+2. Extract the original CSV files.
+3. Create `data/raw/` if necessary.
+4. Place the original CSV files in the corresponding local data directory.
 
-1. Download the Olist dataset from the Kaggle source linked above.
-2. Extract the relevant original CSV files into `data/raw/`.
-3. Keep the original filenames unchanged; the notebooks resolve them relative to their `notebooks/` directory.
+The original dataset is not included in the repository.
 
-### Run notebooks
-
-From the project root, with the virtual environment active:
+### 11.6 Run Exploratory Notebooks
 
 ```powershell
 jupyter lab
 ```
 
-Open a notebook from `notebooks/`, restart its kernel, and run all cells. The notebooks are designed to be independent; executing an earlier notebook is not required to define variables for a later one.
+Open and execute the analytical notebooks in the documented order.
 
-## 8. Development Roadmap
+### 11.7 Configure PostgreSQL
 
-- [x] Development environment and initial exploratory analysis — Issue #1.
-- [x] Temporal quality and delivery performance — Issue #2.
-- [x] Relational verification and commercial analysis notebooks — Issue #3 (analysis developed).
-- [ ] Final notebook execution, README verification, PR, and merge — Issue #3.
-- [ ] PostgreSQL integration and SQL analysis.
-- [ ] Interactive Power BI dashboards.
-- [ ] Machine learning for delivery-delay prediction.
-- [ ] Reproducible pipelines and predictive APIs.
-- [ ] Docker, cloud deployment, and CI/CD.
+Initialize the database using the SQL scripts and setup documentation available in the repository.
 
-## 9. Methodological and Data Limitations
+The development environment uses:
 
-- The project uses historical public data for education and portfolio development; it is not a commercial engagement with Olist.
-- Analytical populations are defined explicitly. For example, delivered-order item values exclude canceled or unavailable orders, while some payment-method analyses include all order statuses.
-- A delivered status is a useful operational proxy, not proof of settled payment or recognized revenue.
-- Order-item price excludes freight; payment totals and item-plus-freight totals are assessed separately.
-- `customer_id` identifies an order-associated customer record; it must not automatically be interpreted as a unique individual.
-- Data quality anomalies and missing relationships are documented rather than silently repaired or removed.
-- Recorded geographic activity cannot establish market share, causality, regional purchasing power, or per-capita demand.
-- SQL pipelines, dashboards, predictive models, and deployment are future work, not completed features.
+```text
+Host:     127.0.0.1
+Port:     5433
+Database: commerce360
+```
+
+These settings describe the local development environment and may differ on another machine.
+
+Database credentials must be configured separately and must not be committed to Git.
+
+### 11.8 Open Power BI
+
+1. Open the report or project stored in `powerbi/`.
+2. Review the PostgreSQL connection settings.
+3. Configure the local database server and credentials.
+4. Confirm the required tables are available.
+5. Refresh the data.
+6. Compare the main KPIs with the validation reference tables above.
+
+For further details, see:
+
+[Power BI Setup and Reproducibility](docs/powerbi_setup.md)
+
+## 12. Development Roadmap
+
+### Completed Analytical Stages
+
+- [x] Project initialization and environment setup.
+- [x] Initial exploratory data analysis.
+- [x] Temporal and logistics analysis.
+- [x] Commercial data exploration.
+- [x] PostgreSQL relational data integration.
+- [x] SQL analytics and data validation.
+- [x] Five-page Power BI dashboard development.
+- [x] DAX measures and reconciliation checks.
+- [x] Dashboard visual organization.
+
+### Current Work
+
+- [ ] Finalize Power BI repository integration.
+- [ ] Complete reproducibility documentation.
+- [ ] Review and merge the Business Intelligence Pull Request.
+
+### Upcoming Stages
+
+- [ ] Define the delivery delay prediction problem and prediction time.
+- [ ] Build a leakage-safe Machine Learning dataset.
+- [ ] Perform feature engineering and temporal data splitting.
+- [ ] Train and compare baseline classification models.
+- [ ] Evaluate models using imbalance-aware metrics.
+- [ ] Analyze predictive errors and model interpretability.
+- [ ] Prepare reproducible inference pipelines.
+- [ ] Develop a predictive API using FastAPI.
+- [ ] Explore Docker containerization and Azure deployment.
+
+## 13. Next Stage — Machine Learning
+
+The next development stage will focus on predicting whether an order is likely to arrive after its estimated delivery date.
+
+The task is planned as a supervised binary classification problem.
+
+### Planned Methodology
+
+1. Define the prediction point and available information.
+2. Construct one observation per order.
+3. Prevent data leakage from future delivery events.
+4. Analyze class imbalance and feature distributions.
+5. Create chronological training, validation, and test partitions.
+6. Implement reproducible preprocessing pipelines.
+7. Train baseline and candidate classification models.
+8. Evaluate precision, recall, F1, PR-AUC, and ROC-AUC.
+9. Analyze errors and model behavior across business segments.
+10. Document results, limitations, and reproducibility.
+
+No predictive model performance claims are made before training and validation are completed.
+
+## 14. Data and Project Limitations
+
+- This is an educational and portfolio project using public historical data.
+- The project is not affiliated with or commissioned by Olist.
+- Original datasets are not redistributed in this repository.
+- Monetary values are expressed in Brazilian reais (BRL).
+- Delivered merchandise value is not equivalent to net accounting revenue.
+- Delivery indicators depend on the availability and validity of recorded timestamps.
+- Geographic indicators represent customer locations.
+- Payment reconciliation measures consistency among recorded values, not confirmed accounting accuracy.
+- Data source configuration and credentials must be provided by each user.
+- Report filters may change the values displayed in Power BI.
+- Historical findings should not be interpreted as current commercial performance.
+
+## 15. Repository and Documentation
+
+Repository:
+
+https://github.com/brealaig/commerce360
+
+Additional setup and analytical documentation can be found in the `docs/`, `sql/`, and `notebooks/` directories.
 
 ---
 
 **Commerce360 — From Raw Data to Business Intelligence and Predictive Analytics.**
-
-<!-- commerce360-postgresql -->
-
-## PostgreSQL Integration
-
-Commerce360 includes a PostgreSQL relational database
-implementation of the original Olist e-commerce dataset.
-
-The SQL analyses reproduce selected business metrics
-previously explored using Python and Pandas.
-
-### Database Structure
-
-The implementation contains five related tables:
-
-- `customers`
-- `products`
-- `orders`
-- `order_items`
-- `payments`
-
-The database uses primary keys, foreign keys, PostgreSQL
-`NUMERIC` monetary columns, and the original Olist identifiers.
-
-### Reproducible Setup
-
-See the [PostgreSQL setup guide](docs/postgresql_setup.md)
-for the complete database creation, CSV import, and
-validation instructions.
-
-The main scripts are:
-
-| File | Purpose |
-| --- | --- |
-| [01_schema.sql](sql/01_schema.sql) | Define relational tables and constraints |
-| [import_data.psql](sql/import_data.psql) | Import the original CSV files |
-| [02_data_validation.sql](sql/02_data_validation.sql) | Validate data integrity and reference metrics |
-| [03_commercial_analysis.sql](sql/03_commercial_analysis.sql) | Analyze overall commercial performance |
-| [04_monthly_trends.sql](sql/04_monthly_trends.sql) | Analyze monthly commercial trends |
-| [05_product_categories.sql](sql/05_product_categories.sql) | Analyze product categories |
-| [06_geographic_analysis.sql](sql/06_geographic_analysis.sql) | Analyze customer geography |
-| [07_payment_analysis.sql](sql/07_payment_analysis.sql) | Analyze payments and reconciliation |
-
-### Data Validation
-
-The PostgreSQL import was validated against the Pandas
-reference analysis.
-
-| Dataset | Imported Rows |
-| --- | ---: |
-| Customers | 99,441 |
-| Products | 32,951 |
-| Orders | 99,441 |
-| Order items | 112,650 |
-| Payments | 103,886 |
-| **Total** | **548,369** |
-
-The checks also confirmed primary-key uniqueness,
-referential integrity, and selected commercial indicators.
-
-Recorded payment amounts are not treated as verified
-accounting revenue.
-
-The original CSV files must be obtained separately from
-the [Olist public dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
